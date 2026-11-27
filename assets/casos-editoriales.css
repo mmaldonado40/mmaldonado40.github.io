@@ -1,0 +1,18 @@
+/* Only the two pilot case pages load this comparison stylesheet. */
+.case-editorial{max-width:none}
+.case-editorial section{margin-bottom:4rem}
+.case-editorial .editorial-block{max-width:68ch}
+.case-editorial .editorial-block+.editorial-block{margin-top:1.8rem}
+.case-editorial .editorial-block h3{font-size:1.125rem;line-height:1.4;letter-spacing:-.015em;color:var(--blue);margin:0 0 .75rem;font-weight:500}
+.case-editorial .editorial-block p{line-height:1.75}
+.case-editorial .editorial-block p+p{margin-top:.9rem}
+.case-editorial strong{font-weight:600;color:var(--ink)}
+.case-editorial .editorial-block ul{list-style:disc;padding-left:1.3rem;margin:.8rem 0 0;line-height:1.65;max-width:65ch;color:#4b504b}
+.case-editorial .editorial-block li{padding-left:.15rem}
+.case-editorial .editorial-block li+li{margin-top:.55rem}
+.case-editorial .analysis-cases{margin-block:1.8rem}
+.case-editorial .technical-equation+.editorial-block{margin-top:1.8rem}
+.case-comparison nav{flex-wrap:wrap;gap:.6rem 1.2rem}
+.case-comparison a[aria-current="page"]{font-weight:600;text-decoration:none;color:var(--blue)}
+@media(max-width:760px){.case-editorial section{margin-bottom:3rem}.case-editorial .editorial-block+.editorial-block{margin-top:1.5rem}.case-editorial .editorial-block h3{font-size:1.0625rem}.case-editorial .editorial-block p{line-height:1.7}.case-editorial .editorial-block li+li{margin-top:.65rem}.case-comparison{gap:.6rem}.case-comparison nav{gap:.6rem 1rem}}
+@media print{.case-comparison{display:none!important}.case-editorial .editorial-block{break-inside:avoid}}
