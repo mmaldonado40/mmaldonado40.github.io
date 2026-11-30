@@ -1,4 +1,19 @@
 'use strict';
+// Textos de interfase suministrados por cada documento (ES/EN), sin servicios externos.
+const ui = {
+  filterCount: document.documentElement.dataset.i18nFilterCount || '%n proyectos visibles',
+  filterCountSingular: document.documentElement.dataset.i18nFilterCountSingular || '1 proyecto visible',
+  zoomView: document.documentElement.dataset.i18nZoomView || 'Ver tamaño original',
+  zoomFit: document.documentElement.dataset.i18nZoomFit || 'Ajustar imagen'
+};
+// El selector de idioma conserva el fragmento cuando el destino tiene el mismo identificador.
+document.querySelectorAll('[data-lang-switch]').forEach(link => {
+  link.addEventListener('click', () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const ids = (link.closest('[data-hash-ids]')?.dataset.hashIds || '').split(',');
+    if (id && ids.includes(id) && !link.getAttribute('href').includes('#')) link.hash = id;
+  });
+});
 // Manual gallery: inactive images receive their URLs only when selected.
 document.querySelectorAll('.hero-gallery').forEach(gallery => {
   const slides = [...gallery.querySelectorAll('.hero-slide')];
@@ -53,7 +68,8 @@ if (filters) {
       const visible = button.dataset.filter === 'todos' || card.dataset.categories.split(' ').includes(button.dataset.filter);
       card.hidden = !visible; if (visible) count++;
     });
-    document.querySelector('#filter-count').textContent = `${count} proyectos visibles`;
+    const plantilla = count === 1 ? ui.filterCountSingular : ui.filterCount;
+    document.querySelector('#filter-count').textContent = plantilla.replace('%n', String(count));
     document.querySelector('.projects-grid').dataset.visibleCount = String(count);
   }));
 }
@@ -62,14 +78,14 @@ if (lightbox && typeof lightbox.showModal === 'function') {
   const zoomToggle = lightbox.querySelector('.zoom-toggle');
   const resetZoom = () => {
     lightbox.classList.remove('is-zoomed');
-    if (zoomToggle) { zoomToggle.setAttribute('aria-pressed', 'false'); zoomToggle.textContent = 'Ver tamaño original'; }
+    if (zoomToggle) { zoomToggle.setAttribute('aria-pressed', 'false'); zoomToggle.textContent = ui.zoomView; }
   };
   if (zoomToggle) {
     zoomToggle.hidden = false;
     zoomToggle.addEventListener('click', () => {
       const zoomed = lightbox.classList.toggle('is-zoomed');
       zoomToggle.setAttribute('aria-pressed', String(zoomed));
-      zoomToggle.textContent = zoomed ? 'Ajustar imagen' : 'Ver tamaño original';
+      zoomToggle.textContent = zoomed ? ui.zoomFit : ui.zoomView;
       lightbox.querySelector('.lightbox-viewport').scrollTo(0, 0);
     });
   }

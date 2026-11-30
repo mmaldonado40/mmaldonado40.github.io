@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://mmaldonado40.github.io/sitemap.xml
